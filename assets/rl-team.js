@@ -22,15 +22,13 @@
     }).join('');
     var d = document.createElement('div');
     d.className = 'rl-team';
-    d.innerHTML = rows;
+    d.innerHTML = '<div class="rl-thead"><small>Full credit to</small><span>Our Creative Archivist</span></div>' + rows;
+    ['comp-m4gmxxjx', 'comp-m4gmsnek'].forEach(function (id) { var e = document.getElementById(id); if (e) e.style.setProperty('visibility', 'hidden', 'important'); });
     if (getComputedStyle(sec).position === 'static') sec.style.position = 'relative';
     sec.appendChild(d);
     function place() {
       var sr = sec.getBoundingClientRect(), tr = title.getBoundingClientRect();
-      var c = document.getElementById('comp-m4gmsnek');
-      var cb = c ? c.querySelector('h1,h2,h3,p,span') : null;
-      var bottom = Math.max(tr.top + 60, cb ? cb.getBoundingClientRect().bottom : 0);
-      var top = Math.round(bottom - sr.top + 56);
+      var top = Math.round(tr.top - sr.top);
       var lx = Math.round(Math.max(24, Math.min(tr.left - sr.left, sr.width * 0.08)));
       d.style.top = top + 'px';
       d.style.left = lx + 'px';
