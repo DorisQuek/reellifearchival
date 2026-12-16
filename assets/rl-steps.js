@@ -14,7 +14,7 @@
   var PAGE = location.pathname.replace(/^\/|\/$/g, '') || 'home';
   window.rlEdits = window.rlEdits || { items: {}, lines: {}, screens: {}, inserts: {} };
   fetch('/assets/edits/' + PAGE + '.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (j) { window.rlEdits = { items: j.items || {}, lines: j.lines || {}, screens: j.screens || {}, inserts: j.inserts || {}, drops: j.drops || {} }; if (window.rlFit) window.rlFit(); } }).catch(function () {});
-  var LOCKED = ['blank-2-2'];   // pages Doris has finished: their layout stays, the editor no longer opens (Boatmaking Hands, 16 Dec 2026)
+  var LOCKED = ['boat-hands'];   // pages Doris has finished: their layout stays, the editor no longer opens (Boatmaking Hands, 16 Dec 2026)
   if (/[?&]edit\b/.test(location.search) && LOCKED.indexOf(PAGE) < 0) { var sc = document.createElement('script'); sc.src = '/assets/rl-edit.js?v=' + Date.now(); document.head.appendChild(sc); }
   // after the page lays a thing out, add her move (in screen widths / heights) and size
   function ed(e, sec) {
@@ -130,13 +130,17 @@
         var k2 = Math.min(1, room / dh, (o.w0 - 2 * 64 - tw - G) / dw), left = (db[0] + db[2]) / 2 < (tb[0] + tb[2]) / 2;
         var X0 = Math.round((o.w0 - (tw + G + dw * k2)) / 2), tX = left ? X0 + dw * k2 + G : X0, dX = left ? X0 : X0 + tw + G;
         var lg = null, cut = 0;
-        if (th > room) {   // words taller than the screen: the longest paragraph scrolls inside its own box
-          lg = tx.slice().sort(function (a, b) { return b._q.h - a._q.h; })[0]; cut = Math.min(th - room, lg._q.h - 80);
-          lg.style.setProperty('max-height', Math.max(80, Math.round(lg._q.h - cut)) + 'px', 'important'); lg.style.setProperty('overflow-y', 'auto', 'important'); lg.dataset.mh = 1;
-          th -= cut;
+        if (th > room) {   // words taller than the screen: the longest paragraph gets wider (no scroll box, Doris 16 Dec), up to 1.8x its width
+          lg = tx.slice().sort(function (a, b) { return b._q.h - a._q.h; })[0];
+          var want = Math.max(80, lg._q.h - (th - room)), f = Math.min(1.8, 1.08 * lg._q.h / want);
+          lg.dataset.mh = 1; lg.dataset.mw = lg.style.getPropertyValue('width') || '';
+          lg.style.setProperty('width', Math.round(lg._q.w * f) + 'px', 'important'); lg.style.setProperty('max-width', 'none', 'important');
+          cut = Math.max(0, lg._q.h - lg.getBoundingClientRect().height / (parseFloat(lg.style.scale) || 1));
+          tb[2] = Math.max(tb[2], lg._q.l + lg._q.w * f); tw = tb[2] - tb[0]; th -= cut;
+          k2 = Math.min(1, room / dh, (o.w0 - 2 * 64 - tw - G) / dw); X0 = Math.round((o.w0 - (tw + G + dw * k2)) / 2); tX = left ? X0 + dw * k2 + G : X0; dX = left ? X0 : X0 + tw + G;
         }
         var tY = i * V + off(i) + SAFE + Math.round((room - th) / 2), dY = i * V + off(i) + SAFE + Math.round((room - dh * k2) / 2);
-        tx.forEach(function (e) { var q = e._q, now = R(e); e.style.translate = Math.round(tX + (q.x - tb[0]) - now.x) + 'px ' + Math.round(tY + (q.y - tb[1]) - (e === lg ? cut / 2 : 0) - now.y) + 'px'; ed(e, sec); });
+        tx.forEach(function (e) { var q = e._q, now = R(e); e.style.translate = Math.round(tX + (q.x - tb[0]) + (e === lg ? (now.w - q.w) / 2 : 0) - now.x) + 'px ' + Math.round(tY + (q.y - tb[1]) - (e === lg ? cut / 2 : 0) - now.y) + 'px'; ed(e, sec); });
         dr.forEach(function (e) { var q = e._q, now = R(e); if (k2 < 1) { e.style.scale = String(k2); e.dataset.sc = 1; } e.style.translate = Math.round(dX + (q.x - db[0]) * k2 - now.x) + 'px ' + Math.round(dY + (q.y - db[1]) * k2 - now.y) + 'px'; ed(e, sec); });
         s.forEach(function (u) { var ti = ink(u.title); if (ti) pts.push([Math.round(Math.min(ti.l, tX) - 18), ti.t + 2]); });
         return;

@@ -1,5 +1,5 @@
 /* Reel-life Archival local copy, 16 Dec 2026: an editor for the three S "Hands" pages.
-   Open a page with ?edit (e.g. http://localhost:8770/blank-2/?edit). Loaded by rl-steps.js.
+   Open a page with ?edit (e.g. http://localhost:8770/anchovy-hands/?edit). Loaded by rl-steps.js.
    - drawings: drag to move; drag the blue corner square (or + / -) to size; never larger than the drawing's own pixels
    - words and titles: drag to move
    - the line: drag it to move; double-click it to add a bend, double-click a bend to remove it;

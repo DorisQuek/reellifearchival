@@ -68,7 +68,7 @@
       [].forEach.call(sec.querySelectorAll('.rlb[data-rb]'), function (b) { ['top', 'left', 'width', 'grid-template-columns', 'gap', 'align-items'].forEach(function (k) { b.style.removeProperty(k); }); delete b.dataset.rb; });
       if (sec.dataset.fo) { sec.style.removeProperty('overflow'); delete sec.dataset.fo; }
       kids(sec).forEach(function (e) { e.style.translate = ''; if (e.dataset.sc) { e.style.removeProperty('scale'); e.style.removeProperty('transform-origin'); delete e.dataset.sc; } if (e.dataset.fz) { e.style.removeProperty('height'); e.style.removeProperty('margin-top'); e.style.removeProperty('margin-bottom'); delete e.dataset.fz; }
-        if (e.dataset.mh) { e.style.removeProperty('max-height'); e.style.removeProperty('overflow-y'); delete e.dataset.mh; }
+        if (e.dataset.mh) { e.style.removeProperty('max-height'); e.style.removeProperty('overflow-y'); if (e.dataset.mw !== undefined) { e.style.removeProperty('max-width'); if (e.dataset.mw) e.style.setProperty('width', e.dataset.mw); else e.style.removeProperty('width'); delete e.dataset.mw; } delete e.dataset.mh; }
         delete e.dataset.xl; if (e.dataset.fs) { e.style.removeProperty('width'); e.style.removeProperty('height'); [].forEach.call(e.querySelectorAll('[data-fs2]'), function (x) { ['width', 'height', 'object-fit'].forEach(function (k) { x.style.removeProperty(k); }); delete x.dataset.fs2; }); delete e.dataset.fs; } });
       if (sec.dataset.fh !== undefined) {
         if (sec.style.getPropertyValue('height') === sec.dataset.ft + 'px') { KEYS.forEach(function (k) { sec.style.removeProperty(k); }); if (sec.dataset.fh) sec.style.cssText += ';' + sec.dataset.fh; }
@@ -324,7 +324,7 @@
     setH(sec, cur); sec.style.setProperty('overflow', 'clip'); sec.dataset.fo = 1;
   }
   // 16 Dec (Doris): on the XL trade pages, photos run the full screen height, up behind the top bar (no gap at the top)
-  var XL = ['/home/', '/home-2/', '/home-3/', '/xl-boatmaking-trade/'].indexOf(location.pathname) >= 0;
+  var XL = ['/anchovy-trade/', '/boat-trade/', '/charcoal-trade/', '/boat-trade/'].indexOf(location.pathname) >= 0;
   function xl() {
     if (!XL || innerWidth <= 750 || document.readyState !== 'complete' || /noxl/.test(location.search)) return;   // wait until the pictures have their sizes
     var V = innerHeight;

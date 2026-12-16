@@ -1,5 +1,9 @@
 /* 16 Dec: hovering "R.Archival" in the top bar opens Anchovies / Boat / Charcoal */
 (function () {
+  // 16 Dec (Doris): the top bar stays on top on every page (the Reimagining Charcoal pages covered it); same rule as rl-fit.js
+  if (!document.querySelector('script[src*="rl-fit"]')) {   // (pages with rl-fit.js already have it, and lay out their screens below the bar)
+    var hs = document.createElement('style'); hs.textContent = '@media (min-width:751px){header{position:sticky!important;top:0!important;z-index:60!important;background:#fff;min-height:52px!important}}'; document.head.appendChild(hs);
+  }
   var a = [].filter.call(document.querySelectorAll('a'), function (x) { return x.textContent.trim() === 'R.Archival'; })[0];
   if (!a) return;
   var c = a.closest('[id^="comp-"]') || a.parentNode; if (c.querySelector('.rl-drop')) return;
@@ -8,9 +12,9 @@
   // 16 Dec (Doris): two levels. An empty href = page not made yet (shown grey, not clickable)
   var L = function (t, h) { return h ? '<a href="' + h + '">' + t + '</a>' : '<span class="rl-none" title="Page not made yet">' + t + '</span>'; };
   var G = [
-    ['Anchovies', '/home/', [[['Archive', '/home/'], ['Gallery', '/home-1-1-2/']], [['Pangkor Living Museum', '/pangkor-living-museum/']]]],
-    ['Boat', '/xl-boatmaking-trade/', [[['Archive', '/xl-boatmaking-trade/'], ['Gallery', '/home-1-1-1/']], [['Pangkor Living Museum', '/pangkor-living-museum/']]]],
-    ['Charcoal', '/home-3/', [[['Archive', '/home-3/'], ['Gallery', '/charcoal-gallery/']], [['Reimagining Charcoal', '/reimaginingcharcoal/aboutus/']]]]
+    ['Anchovies', '/anchovy-trade/', [[['Archive', '/anchovy-trade/'], ['Gallery', '/anchovy-gallery/']], [['Pangkor Living Museum', '/pangkor-living-museum/']]]],
+    ['Boat', '/boat-trade/', [[['Archive', '/boat-trade/'], ['Gallery', '/boat-gallery/']], [['Pangkor Living Museum', '/pangkor-living-museum/']]]],
+    ['Charcoal', '/charcoal-trade/', [[['Archive', '/charcoal-trade/'], ['Gallery', '/charcoal-gallery/']], [['Reimagining Charcoal', '/reimaginingcharcoal/aboutus/']]]]
   ];
   ul.innerHTML = G.map(function (g) {
     return '<li class="rl-t"><span class="rl-sl">/</span>' + L(g[0], g[1]) + '</li>' + g[2].map(function (row) {
@@ -51,7 +55,7 @@
 
 // 16 Dec (Doris): the Boat gallery was exported without the XL . L . M . S . XS links: draw them above the footer
 (function () {
-  var ROWS = { '/home-1-1-1/': [[['XL - Trade', '/xl-boatmaking-trade/']], [['L - Space', '/blank-1/']], [['M - Process', '/blank-5-2/'], ['M - People', '/blank-2-1-1/']], [['S - Hands', '/blank-2-2/'], ['S - Tools', '/blank-6-1/']], [['XS - Boat and Components', '/blank-3-2/']]] };
+  var ROWS = { '/boat-gallery/': [[['XL - Trade', '/boat-trade/']], [['L - Space', '/boat-space/']], [['M - Process', '/boat-process/'], ['M - People', '/boat-people/']], [['S - Hands', '/boat-hands/'], ['S - Tools', '/boat-tools/']], [['XS - Boat and Components', '/boat-components/']]] };
   var R = ROWS[location.pathname];
   var w = [].filter.call(document.querySelectorAll('.wixui-rich-text'), function (e) { return /This is why we have/.test(e.textContent); })[0];
   var sec = w && w.closest('section');
