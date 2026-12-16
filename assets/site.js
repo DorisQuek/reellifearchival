@@ -120,7 +120,7 @@
     var v = box.querySelector('video'); if (!v) return;
     var info = {}; try { info = JSON.parse(box.querySelector('[data-video-info]').getAttribute('data-video-info')); } catch (e) {}
     if (info.autoPlay !== false) return;            // looping background films are handled above
-    v._rlAuto = 1; v.loop = false; v.controls = false; v.muted = true; v.playsInline = true; v.preload = 'auto';
+    v._rlAuto = 1; v.loop = false; v.controls = false; v.muted = true; v.playsInline = true; v.preload = 'metadata';   // streams once scrolled to, not all at page open
     var sync = function () { var on = !v.paused; box.setAttribute('data-playing', on ? 'true' : ''); box.classList.toggle('rl-playing', on); if (on) v.style.opacity = 1; };
     v.addEventListener('play', sync); v.addEventListener('pause', sync); v.addEventListener('ended', sync);
     // Wix's own play symbols and sound button: not needed any more
