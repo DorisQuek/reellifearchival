@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pangkor Living Museum | Creative Archival</title>
+<style>html,body{margin:0;background:#fff}</style>
+<style id="rl-bar">/* 16 Dec: top bar on the gallery pages, same as the other pages */
+.rl-bar{position:fixed;top:0;left:0;right:0;z-index:54;box-shadow:0 -10px 0 #fff;display:flex;justify-content:space-between;align-items:flex-start;padding:10px 14px 6px 13px;background:#fff;font-family:"times new roman",times,serif;color:#000;pointer-events:none}
+.rl-bar>*{pointer-events:auto}
+.rl-bar p,.rl-bar a,.rl-bar b,.rl-drop,.rl-drop *{font-family:"times new roman",times,serif!important;letter-spacing:0!important}
+.rl-bar p{margin:0}
+.rl-bar .font_7{font-size:18px;line-height:1.6}
+.rl-bar .font_7 a{color:#000;text-decoration:none}
+.rl-bar .rl-bar-r{text-align:right}
+.rl-bar .font_9{font-size:10.7px;line-height:1.6}
+body{padding-top:52px}
+@media (max-width:750px){.rl-bar .rl-bar-r{display:none}}
+</style>
+<style id="rl-nav">/* 16 Dec: top bar a little lower; drop-down under R.Archival */
+html body .wixui-header{translate:0 10px}
+.rl-home{position:relative}
+.rl-drop{position:absolute;left:-10px;top:100%;margin:0!important;padding:4px 10px 8px!important;list-style:none!important;background:#fff!important;min-width:110px;font-size:11px;opacity:0;visibility:hidden;translate:0 -4px;transition:opacity .2s,translate .2s,visibility .2s;z-index:60}
+.rl-drop::before{content:"";position:absolute;left:0;right:0;top:-10px;height:10px}
+.rl-drop li{margin:0!important;padding:0!important;list-style:none!important}
+.rl-drop li::marker{content:none}
+.rl-drop li.rl-s{padding-left:1.4em!important}
+.rl-drop .rl-sl{color:#9a9a9a;margin-right:.45em}
+.rl-drop .rl-dot{color:#9a9a9a}
+.rl-drop .rl-none{color:#b5b5b5;cursor:default}
+.rl-drop li.rl-t:not(:first-child){margin-top:.5em!important}
+.rl-drop li{display:block;padding:1px 0!important;white-space:nowrap}
+.rl-drop a{display:inline;padding:0;font:400 1em/1.6 "times new roman",times,serif;color:#000;text-decoration:none;white-space:nowrap}
+.rl-drop a:hover,.rl-drop a[aria-current]{text-decoration:underline;text-underline-offset:3px}
+html.rl-clear [id$="-pinned-layer"] header{background:transparent!important;box-shadow:none!important}
+[id$="-pinned-layer"] header{transition:background-color .3s,box-shadow .3s}
+@media (hover:hover){.rl-home:hover .rl-drop,.rl-home:focus-within .rl-drop{opacity:1;visibility:visible;translate:0 0}}
+</style>
+<style id="pk">/* 16 Dec 2026 (Doris): Pangkor Living Museum – photos first, few words */
+:root{--bar:52px;--g:8px}
+.pk{color:#323232;font-family:helvetica-w01-roman,"Helvetica Neue",Helvetica,Arial,sans-serif}
+.pk *{box-sizing:border-box}
+.pk-scr{position:relative;height:calc(100vh - var(--bar));height:calc(100svh - var(--bar));overflow:hidden;background:#fff}
+.pk h1,.pk h2{margin:0;font-weight:400;font-family:"times new roman",times,serif}
+.pk-h{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;padding:0 24px;margin-bottom:14px}
+.pk-h h2{font-size:28px;line-height:1.2}.pk-h h1{font-size:28px;line-height:1.2}.pk-top{align-items:flex-end}.pk-desc{margin:8px 0 0;max-width:900px;font-size:13px;line-height:1.55;color:#8a8a8a}.pk-sl{font:400 24px/1 "times new roman",times,serif;color:#b5b5b5;margin:0 -4px}.pk-h small{font-size:13px;color:#8a8a8a}
+/* 1 Pangkor: one photo per screen */
+.pk-full img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.pk-tall img{object-position:50% 72%}
+.pk-lead{position:absolute;left:28px;bottom:30px;color:#fff;text-shadow:0 1px 18px rgba(0,0,0,.45)}
+.pk-lead h1{font-size:58px;line-height:1.05}.pk-lead p{margin:8px 0 0;font:400 15px/1.4 "times new roman",times,serif}
+.pk-cap{position:absolute;right:24px;bottom:18px;margin:0;font-size:12px;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+/* 2 Walk-through: a strip to move along */
+.pk-walk{display:flex;flex-direction:column;padding:26px 0 18px}
+.pk-arw{margin-left:auto;display:flex;gap:6px}
+.pk-arw button{width:34px;height:34px;border:1px solid #cfcfcf;border-radius:50%;background:#fff;color:#323232;font-size:15px;cursor:pointer}
+.pk-arw button:hover{border-color:#323232}
+.pk-track{flex:1;min-height:0;display:flex;gap:var(--g);overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding:0 24px;padding:0 24px;scrollbar-width:none;cursor:grab}
+.pk-track::-webkit-scrollbar{display:none}.pk-track.dr{cursor:grabbing;scroll-snap-type:none}
+.pk-track figure{margin:0;height:100%;flex:none;display:flex;flex-direction:column;scroll-snap-align:start}
+.pk-track img,.pk-track video{height:calc(100% - 30px);width:auto;aspect-ratio:var(--a);object-fit:cover;display:block;background:#f2f2f2;user-select:none;-webkit-user-drag:none}
+.pk-track figcaption{padding-top:9px;font-size:12px;color:#6e6e6e;white-space:nowrap}
+.pk-track figcaption b{font-weight:400;color:#323232;margin-right:8px;font-family:"times new roman",times,serif;font-size:14px}
+.pk-prog{height:1px;background:#e3e3e3;margin:10px 24px 0}.pk-prog i{display:block;height:1px;background:#323232;width:0}
+/* 3–4 grids: every photo of a screen fits on that screen */
+.pk-grid{display:flex;flex-direction:column;padding:26px 24px 24px}.pk-grid .pk-h{padding:0}
+.pk-fit{flex:1;min-height:0;position:relative}
+.pk-fit figure{margin:0;position:absolute;overflow:hidden;background:#f2f2f2;cursor:zoom-in}
+.pk-fit img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}
+.pk-fit figure:hover img{transform:scale(1.03)}
+/* exhibition labels: a thin dashed leader from the photos into the white space (Doris, 16 Dec) */
+.pk-grid{position:relative}@media (min-width:751px){.pk-hl .pk-fit{margin-left:min(330px,26vw)}.pk-hr .pk-fit{margin-right:min(330px,26vw)}}.pk-lab{position:absolute;display:none;align-items:center;pointer-events:none}
+.pk-lab i{order:2;display:block;height:0;border-top:1px dashed #9a9a9a;flex:none}
+.pk-lab p{order:1;margin:0 12px 0 0;font-size:12px;line-height:1.5;color:#6e6e6e;text-align:right}
+.pk-lab span{display:block}.pk-lab-r i{order:1}.pk-lab-r p{order:2;margin:0 0 0 12px;text-align:left}.pk-lab-r span{white-space:nowrap}.pk-lab-r b{margin-bottom:4px}
+.pk-lab b{display:block;font:400 17px/1.3 "times new roman",times,serif;color:#323232}
+/* six trades: each poster with its film below, same width (Doris, 16 Dec) */
+.pk-six{flex:1;min-height:0;display:flex;justify-content:center;align-items:center;gap:var(--g)}
+.pk-6c{flex:none;width:var(--w,150px);display:flex;flex-direction:column;gap:var(--g)}
+.pk-6c figure{margin:0;aspect-ratio:.4714;overflow:hidden;background:#f2f2f2;cursor:zoom-in}.pk-6c figure img{width:100%;height:100%;object-fit:cover;display:block}
+.pk-6f{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:#111}
+.pk-6f img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}.pk-6f:hover img{transform:scale(1.05)}
+.pk-6f i{position:absolute;left:50%;top:50%;translate:-50% -50%;width:34px;height:34px;border-radius:50%;background:rgba(20,20,20,.55);color:#fff;font:normal 12px/34px helvetica,arial;text-align:center;padding-left:2px}
+.pk-6f:hover i{background:rgba(20,20,20,.85)}
+.pk-6c small{margin-top:-2px;font-size:11px;color:#6e6e6e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:750px){.pk-six{flex-wrap:wrap}.pk-6c{width:calc(50% - 4px)}}
+/* one long gallery: justified rows, every row full, as tall as it needs (Doris, 16 Dec) */
+@media (min-width:751px){.pk-flow{height:auto;min-height:calc(100vh - var(--bar))}.pk-flow .pk-fit{flex:none}}
+.pk-rl{position:absolute;font:400 17px/1.25 "times new roman",times,serif;color:#323232}
+.pk-rl b{display:block;font:400 12px/1.4 helvetica,arial,sans-serif;color:#9a9a9a;margin-bottom:4px}.pk-rl small{display:block;margin-top:4px;font:400 12px/1.4 helvetica,arial,sans-serif;color:#8a8a8a}
+@media (max-width:750px){.pk-rl{position:static;margin-top:14px}}
+/* films */
+.pk-films{display:flex;flex-direction:column;padding:26px 24px 24px}.pk-films .pk-h{padding:0}
+.pk-fl{flex:1;min-height:0;display:flex;gap:16px;align-items:center;justify-content:center}
+.pk-fl figure{margin:0;flex:1;max-width:calc((100vh - var(--bar) - 130px)*16/9)}
+.pk-fl video{width:100%;aspect-ratio:16/9;display:block;background:#111}
+.pk-fl figcaption{padding-top:9px;font-size:12px;color:#6e6e6e}
+/* with */
+.pk-end{display:flex;flex-direction:column;justify-content:center;padding:26px 24px 40px}.pk-end .pk-h{padding:0;flex-direction:column;gap:10px}
+.pk-end .pk-h small{max-width:760px;line-height:1.6}
+.pk-logos{display:flex;flex-wrap:wrap;align-items:center;gap:28px 40px;margin:26px 0 50px}
+.pk-logos img{height:46px;width:auto;filter:invert(1);opacity:.78}
+.pk-more{display:flex;flex-wrap:wrap;gap:10px}
+.pk-more a{font:400 11px/1.3 helvetica,arial,sans-serif;color:#555;text-decoration:none;padding:8px 18px;border:1px solid #d5d5d5;border-radius:20px}
+.pk-more a:hover{border-color:#555}
+/* index of the parts, right edge */
+.pk-idx{position:fixed;right:14px;top:50%;translate:0 -50%;z-index:40;display:flex;flex-direction:column;gap:9px;align-items:flex-end}
+.pk-idx a{display:flex;align-items:center;gap:8px;font:400 12px/1 "times new roman",times,serif;color:transparent;text-decoration:none;transition:color .2s}
+.pk-idx a::after{content:"";width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.85);box-shadow:0 0 0 1px rgba(0,0,0,.35)}
+.pk-idx a.on::after{background:#323232;box-shadow:0 0 0 1px #fff}
+.pk-idx:hover a{color:#323232;text-shadow:0 0 6px #fff,0 0 3px #fff}
+/* photo box */
+.pk-box{position:fixed;inset:0;z-index:99999;background:rgba(15,15,15,.92);display:none;align-items:center;justify-content:center;cursor:zoom-out}
+.pk-box.on{display:flex}.pk-box img{max-width:92vw;max-height:90vh;object-fit:contain}
+@media (min-width:751px){html{scroll-snap-type:y mandatory;scroll-padding-top:var(--bar)}.pk-scr{scroll-snap-align:start}}
+@media (max-width:750px){
+ .pk-scr{height:auto;overflow:visible}.pk-full{height:68vh}.pk-lead h1{font-size:36px}.pk-lead{left:18px;bottom:22px}
+ .pk-walk{height:auto;padding:30px 0}.pk-track{height:62vh;flex:none}
+ .pk-grid,.pk-films,.pk-end{padding:30px 16px}.pk-fit{display:flex;flex-direction:column;gap:var(--g)}
+ .pk-fit figure{position:static;width:100%!important;height:auto!important}.pk-fit img{height:auto}
+ .pk-fl{flex-direction:column}.pk-fl figure{width:100%;max-width:none}.pk-idx{display:none}.pk-h{padding:0 16px}}
+</style>
+</head>
+<body class="responsive"><main class="pk">
+<nav class="pk-idx" aria-label="Parts"><a href="#walk-through">Walk-through</a><a href="#exhibition">Exhibition</a><a href="#process">Process</a><a href="#films">Films</a><a href="#celebration">Celebration</a><a href="#with">With</a></nav><section class="pk-scr pk-walk" id="walk-through"><div class="pk-h pk-top"><div><h1>Pangkor Living Museum</h1><p class="pk-desc">Pangkor’s first two living museums, built inside the working Kim Guan anchovy fishery and the Hoo Huat boatyard, so visitors meet the trades where they are still practised. An archive of the island’s fishing and boatbuilding, from documentation to a live build with the owners and workers, opened with the Homecoming exhibition, 13 – 22 December 2023.</p></div><span class="pk-arw"><button type="button" aria-label="Back">←</button><button type="button" aria-label="On">→</button></span></div><div class="pk-track"><figure style="--a:1.778"><img src="/media/pangkor/S172.jpg" alt="The jetty at dusk" loading="lazy"><figcaption><b>01</b>The jetty at dusk</figcaption></figure><figure style="--a:1.778"><img src="/media/pangkor/S162.jpg" alt="Under the fishery roof" loading="lazy"><figcaption><b>02</b>Under the fishery roof</figcaption></figure><figure style="--a:1.778"><img src="/media/pangkor/lm-unreel-3.jpg" alt="Spreading and raking" loading="lazy"><figcaption><b>03</b>Spreading and raking</figcaption></figure><figure style="--a:1.778"><video src="/media/pangkor/c01.mp4" poster="/media/pangkor/c01.jpg" muted loop playsinline preload="none"></video><figcaption><b>04</b>Through the yellow screens</figcaption></figure><figure style="--a:1.778"><img src="/media/pangkor/S180.jpg" alt="Along the drying floor" loading="lazy"><figcaption><b>05</b>Along the drying floor</figcaption></figure><figure style="--a:1.778"><img src="/media/pangkor/lm-unreel-1.jpg" alt="Panels on the process" loading="lazy"><figcaption><b>06</b>Panels on the process</figcaption></figure><figure style="--a:1.778"><img src="/media/pangkor/lm-unreel-4.jpg" alt="Acrylic on BRC mesh" loading="lazy"><figcaption><b>07</b>Acrylic on BRC mesh</figcaption></figure><figure style="--a:1.778"><img src="/media/pangkor/lm-unreel-7.jpg" alt="The four steps of the catch" loading="lazy"><figcaption><b>08</b>The four steps of the catch</figcaption></figure><figure style="--a:1.778"><img src="/media/pangkor/S164.jpg" alt="Visitors, Jan 2024" loading="lazy"><figcaption><b>09</b>Visitors, Jan 2024</figcaption></figure><figure style="--a:1.778"><img src="/media/pangkor/lm-unreel-5.jpg" alt="A tour through the fishery" loading="lazy"><figcaption><b>10</b>A tour through the fishery</figcaption></figure><figure style="--a:1.497"><img src="/media/pangkor/lm-unreel-8.jpg" alt="At the Hoo Huat boatyard" loading="lazy"><figcaption><b>11</b>At the Hoo Huat boatyard</figcaption></figure><figure style="--a:1.778"><img src="/media/pangkor/lm-unreel-9.jpg" alt="Evening at the fishery" loading="lazy"><figcaption><b>12</b>Evening at the fishery</figcaption></figure></div><div class="pk-prog"><i></i></div></section>
+<section class="pk-scr pk-grid pk-hl" id="exhibition"><div class="pk-h"><h2>Exhibition</h2><small>Eslite Starhill, Kuala Lumpur, Aug 2023 · SABE Gallery, UCSI, Nov 2023</small></div><div class="pk-fit"><figure data-a="1.333"><img src="/media/pangkor/s-unreel-exh0.jpg" alt="" loading="lazy"></figure><figure data-a="1.000"><img src="/media/pangkor/x03.jpg" alt="" loading="lazy"></figure><figure data-a="1.333"><img src="/media/pangkor/x04.jpg" alt="" loading="lazy"></figure><figure data-a="0.750"><img src="/media/pangkor/s-unreel-exh2.jpg" alt="" loading="lazy"></figure><figure data-a="0.750"><img src="/media/pangkor/s-unreel-exh1.jpg" alt="" loading="lazy"></figure><figure data-a="1.333"><img src="/media/pangkor/x06.jpg" alt="" loading="lazy"></figure></div><div class="pk-lab pk-lab-l"><i></i><p><b>17 – 31 Aug 2023</b>Exhibited at Eslite Spectrum, The Starhill, Kuala Lumpur</p></div></section>
+<section class="pk-scr pk-grid pk-hl"><div class="pk-fit"><figure data-a="1.333"><img src="/media/pangkor/x07.jpg" alt="" loading="lazy"></figure><figure data-a="1.333"><img src="/media/pangkor/x09.jpg" alt="" loading="lazy"></figure><figure data-a="0.562"><img src="/media/pangkor/x10.jpg" alt="" loading="lazy"></figure></div><div class="pk-lab pk-lab-l"><i></i><p><b>7 Nov 2023</b>Exhibited at SABE Gallery, UCSI University</p></div></section>
+<section class="pk-scr pk-grid pk-sixs"><div class="pk-h"><h2>Six Trades</h2><small>Posters and films, Aug 2023</small></div><div class="pk-six"><div class="pk-6c"><figure class="pk-pst"><img src="/media/pangkor/k01.jpg" alt="Purse seiner fishery poster" loading="lazy"></figure><a class="pk-6f" href="https://www.instagram.com/reellife_archival/reel/CvQwzZGgfr9/" target="_blank" rel="noopener" aria-label="Purse seiner fishery film, opens on Instagram"><img src="/media/pangkor/six/purse-seiner-fishery.jpg" alt="" loading="lazy"><i>▶</i></a><small>Purse seiner fishery · film ↗</small></div><div class="pk-6c"><figure class="pk-pst"><img src="/media/pangkor/k02.jpg" alt="Trawler fishery poster" loading="lazy"></figure><a class="pk-6f" href="https://www.instagram.com/reellife_archival/reel/CvRDBH9g5eW/" target="_blank" rel="noopener" aria-label="Trawler fishery film, opens on Instagram"><img src="/media/pangkor/six/fishery-trawler.jpg" alt="" loading="lazy"><i>▶</i></a><small>Trawler fishery · film ↗</small></div><div class="pk-6c"><figure class="pk-pst"><img src="/media/pangkor/k03.jpg" alt="Fish farm poster" loading="lazy"></figure><a class="pk-6f" href="https://www.instagram.com/reellife_archival/reel/CvPxRxEA1na/" target="_blank" rel="noopener" aria-label="Fish farm film, opens on Instagram"><img src="/media/pangkor/six/fish-farm.jpg" alt="" loading="lazy"><i>▶</i></a><small>Fish farm · film ↗</small></div><div class="pk-6c"><figure class="pk-pst"><img src="/media/pangkor/k04.jpg" alt="Net weaver poster" loading="lazy"></figure><a class="pk-6f" href="https://www.instagram.com/reellife_archival/reel/CvQZ5dmB3b9/" target="_blank" rel="noopener" aria-label="Net weaver film, opens on Instagram"><img src="/media/pangkor/six/fishing-net-weaver.jpg" alt="" loading="lazy"><i>▶</i></a><small>Net weaver · film ↗</small></div><div class="pk-6c"><figure class="pk-pst"><img src="/media/pangkor/k05.jpg" alt="Anchovy fishery poster" loading="lazy"></figure><a class="pk-6f" href="https://www.instagram.com/reellife_archival/reel/CvR-Ik1g5of/" target="_blank" rel="noopener" aria-label="Anchovy fishery film, opens on Instagram"><img src="/media/pangkor/six/fishery-anchovies.jpg" alt="" loading="lazy"><i>▶</i></a><small>Anchovy fishery · film ↗</small></div><div class="pk-6c"><figure class="pk-pst"><img src="/media/pangkor/k06.jpg" alt="Boat builder poster" loading="lazy"></figure><a class="pk-6f" href="https://www.instagram.com/reellife_archival/reel/CvPe_4ugF0f/" target="_blank" rel="noopener" aria-label="Boat builder film, opens on Instagram"><img src="/media/pangkor/six/fishing-boat-builder.jpg" alt="" loading="lazy"><i>▶</i></a><small>Boat builder · film ↗</small></div></div></section>
+<section class="pk-scr pk-grid pk-hr pk-flow" id="process"><div class="pk-h"><h2>Process</h2><small>Field trips, documentation, drawings, prototype and live build, Apr – Dec 2023</small></div><div class="pk-fit"><div class="pk-rl"><b>01</b>Field trips<small>Apr – Jul 2023</small></div><figure data-a="1.333" data-r="0"><img src="/media/pangkor/e02.jpg" alt="" loading="lazy"></figure><figure data-a="1.333" data-r="0"><img src="/media/pangkor/r04.jpg" alt="" loading="lazy"></figure><figure data-a="1.332" data-r="0"><img src="/media/pangkor/r05.jpg" alt="" loading="lazy"></figure><figure data-a="0.750" data-r="0"><img src="/media/pangkor/s-unreel-doc1.jpg" alt="" loading="lazy"></figure><figure data-a="1.000" data-r="0"><img src="/media/pangkor/r03.jpg" alt="" loading="lazy"></figure><div class="pk-rl"><b>02</b>Drawings<small>Jul 2023</small></div><figure data-a="1.141" data-r="1"><img src="/media/pangkor/d00.jpg" alt="" loading="lazy"></figure><figure data-a="1.157" data-r="1"><img src="/media/pangkor/d01.jpg" alt="" loading="lazy"></figure><figure data-a="0.704" data-r="1"><img src="/media/pangkor/d03.jpg" alt="" loading="lazy"></figure><div class="pk-rl"><b>03</b>Prototype<small>Dec 2023</small></div><figure data-a="1.333" data-r="2"><img src="/media/pangkor/S256.jpg" alt="" loading="lazy"></figure><figure data-a="1.333" data-r="2"><img src="/media/pangkor/S260.jpg" alt="" loading="lazy"></figure><figure data-a="0.750" data-r="2"><img src="/media/pangkor/S262.jpg" alt="" loading="lazy"></figure><div class="pk-rl"><b>04</b>Live build<small>Dec 2023</small></div><figure data-a="1.500" data-r="3"><img src="/media/pangkor/n05.jpg" alt="" loading="lazy"></figure><figure data-a="1.500" data-r="3"><img src="/media/pangkor/n07.jpg" alt="" loading="lazy"></figure><figure data-a="1.500" data-r="3"><img src="/media/pangkor/n09.jpg" alt="" loading="lazy"></figure><figure data-a="1.500" data-r="3"><img src="/media/pangkor/n11.jpg" alt="" loading="lazy"></figure><figure data-a="1.500" data-r="3"><img src="/media/pangkor/n12.jpg" alt="" loading="lazy"></figure></div><div class="pk-lab pk-lab-r"><i></i><p><b>Memory / story + visual ethnography</b><span>walking · sensing — photography, videography</span><span>conversations — oral histories</span><span>story collection — transcription</span><span>visual cataloguing — labour mapping</span><span>spatial visualisation — measured drawings</span><span>material prototypes — collective fabrication</span><span>spatial translation — participatory design</span></p></div></section>
+<section class="pk-scr pk-films" id="films"><div class="pk-h"><h2>Films</h2></div><div class="pk-fl">
+<figure><video src="/media/pangkor/v00.mp4" poster="/media/pangkor/v00.jpg" controls playsinline preload="none"></video><figcaption>Pangkor Living Museum · 3:42</figcaption></figure>
+<figure><video src="/media/pangkor/v20.mp4" poster="/media/pangkor/v20.jpg" controls playsinline preload="none"></video><figcaption>Boatbuilding at Hoo Huat Boat Builder · 5:49</figcaption></figure></div></section>
+<section class="pk-scr pk-grid" id="celebration"><div class="pk-h"><h2>Celebration</h2><small>On the jetty, 20 Jan 2024</small></div><div class="pk-fit"><figure data-a="1.778"><img src="/media/pangkor/S195.jpg" alt="" loading="lazy"></figure><figure data-a="1.778"><img src="/media/pangkor/S198.jpg" alt="" loading="lazy"></figure><figure data-a="1.778"><img src="/media/pangkor/s-unreel-liv3.jpg" alt="" loading="lazy"></figure></div></section>
+<section class="pk-scr pk-end" id="with"><div class="pk-h"><h2>With</h2><small>Kim Guan Fishery · Hoo Huat Boat Builder · Hello Pangkor · Platz Studio · Yik Sing · Dr Sign · Projects for Happiness 2023 · UCSI SABE</small></div><div class="pk-logos"><img src="/media/pangkor/logo/sp-ucsi-sabe.png" alt="UCSI University · SABE" title="UCSI University · SABE"><img src="/media/pangkor/logo/sp-kim-guan.png" alt="Kim Guan Fishery" title="Kim Guan Fishery"><img src="/media/pangkor/logo/sp-hello-pangkor.png" alt="Hello Pangkor" title="Hello Pangkor"><img src="/media/pangkor/logo/sp-p4h.png" alt="Projects for Happiness" title="Projects for Happiness"><img src="/media/pangkor/logo/sp-mystarfish.png" alt="MyStarfish Foundation" title="MyStarfish Foundation"><img src="/media/pangkor/logo/sp-fishing-village.png" alt="Pangkor Fishing Village Guesthouse" title="Pangkor Fishing Village Guesthouse"><img src="/media/pangkor/logo/sp-yik-sing.png" alt="Yik Sing Fencing" title="Yik Sing Fencing"><img src="/media/pangkor/logo/sp-drsign.png" alt="DRsign Signage Specialist" title="DRsign Signage Specialist"><img src="/media/pangkor/logo/sp-platz.png" alt="Platz Studio" title="Platz Studio"></div>
+<nav class="pk-more"><a href="/home/">Anchovies · Archive</a><a href="/home-1-1-2/">Anchovies · Gallery</a><a href="/xl-boatmaking-trade/">Boat · Archive</a><a href="/home-1-1-1/">Boat · Gallery</a></nav></section>
+<div class="pk-box" role="dialog" aria-label="Photo"><img alt=""></div>
+</main>
+<script>/* 16 Dec 2026: Pangkor Living Museum page */
+(function(){
+var G=8;
+// justified rows that fit the screen: try 1..n rows, keep the layout that shows the photos biggest
+function part(a,k){var n=a.length,best=null;
+  (function go(i,rows){if(rows.length===k-1){var r=rows.concat([a.slice(i)]);if(r[r.length-1].length){var t=a.reduce(function(s,x){return s+x},0)/k,c=r.reduce(function(s,x){var q=x.reduce(function(u,v){return u+v},0)-t;return s+q*q},0);if(!best||c<best.c)best={c:c,r:r}}return}
+   for(var j=i+1;j<=n-(k-1-rows.length);j++)go(j,rows.concat([a.slice(i,j)]))})(0,[]);
+  return best&&best.r}
+function flow(box){var fs=[].slice.call(box.querySelectorAll(':scope>figure')),a=fs.map(function(f){return +f.dataset.a}),W=box.clientWidth;if(!W)return;
+  var ls=[].slice.call(box.querySelectorAll(':scope>.pk-rl')),LW=ls.length?118:0,rows,y=0,i=0;
+  if(ls.length){rows=[];fs.forEach(function(f,j){(rows[+f.dataset.r]=rows[+f.dataset.r]||[]).push(a[j])})}
+  else{var tot=a.reduce(function(s,x){return s+x},0);rows=part(a,Math.max(1,Math.round(tot*215/W)))}
+  rows.forEach(function(r,ri){var h=(W-LW-G*(r.length-1))/r.reduce(function(s,x){return s+x},0),x=LW;if(ls[ri])ls[ri].style.cssText='left:0;top:'+y+'px;width:'+(LW-14)+'px';r.forEach(function(ar){var f=fs[i++];f.style.cssText='left:'+x+'px;top:'+y+'px;width:'+(ar*h)+'px;height:'+h+'px';x+=ar*h+G});y+=h+G});
+  box.style.height=(y-G)+'px'}
+function fit(box){if(box.parentNode.classList.contains('pk-flow')&&innerWidth>=751)return flow(box);var fs=[].slice.call(box.querySelectorAll(':scope>figure')),a=fs.map(function(f){return +f.dataset.a}),W=box.clientWidth,H=box.clientHeight;if(!W||!H)return;
+  if(innerWidth<751){fs.forEach(function(f){f.removeAttribute('style')});return}
+  var best=null;for(var k=1;k<=fs.length;k++){var rows=part(a,k);if(!rows)continue;
+    var hs=rows.map(function(r){return (W-G*(r.length-1))/r.reduce(function(s,x){return s+x},0)}),tot=hs.reduce(function(s,x){return s+x},0)+G*(k-1),s=Math.min(1,(H-G*(k-1))/(tot-G*(k-1)));
+    var area=rows.reduce(function(S,r,i){return S+r.reduce(function(u,x){return u+x},0)*hs[i]*s*hs[i]*s},0);
+    if(!best||area>best.area)best={area:area,rows:rows,hs:hs,s:s}}
+  var y=0,i=0,th=best.hs.reduce(function(S,h){return S+h*best.s},0)+G*(best.rows.length-1);y=Math.max(0,(H-th)/2);
+  best.rows.forEach(function(r,ri){var h=best.hs[ri]*best.s,w=r.reduce(function(s,x){return s+x*h},0)+G*(r.length-1),x=(W-w)/2;
+    r.forEach(function(ar){var f=fs[i++];f.style.cssText='left:'+x+'px;top:'+y+'px;width:'+(ar*h)+'px;height:'+h+'px';x+=ar*h+G});y+=h+G})}
+function lab(sec){var L=sec.querySelector('.pk-lab'),box=sec.querySelector('.pk-fit');if(!L)return;L.style.display='none';if(innerWidth<751)return;
+  var fs=[].slice.call(box.querySelectorAll(':scope>figure')),sr=sec.getBoundingClientRect(),b=-1,l=1e9;fs.forEach(function(f){var r=f.getBoundingClientRect();b=Math.max(b,Math.round(r.bottom))});
+  var R=L.classList.contains('pk-lab-r');if(sec.classList.contains('pk-flow')){var tops=fs.map(function(f){return Math.round(f.getBoundingClientRect().top)}).filter(function(v,i,s){return s.indexOf(v)===i}).sort(function(x,y){return x-y});b=Math.round(fs.filter(function(f){return Math.round(f.getBoundingClientRect().top)===tops[Math.min(1,tops.length-1)]})[0].getBoundingClientRect().bottom)}
+  var f=fs.filter(function(f){return Math.abs(Math.round(f.getBoundingClientRect().bottom)-b)<=1}).sort(function(a,c){var p=a.getBoundingClientRect().left,q=c.getBoundingClientRect().left;return R?q-p:p-q})[0],r=f.getBoundingClientRect();
+  var x0=R?sr.right-r.right-10:r.left-sr.left-10;if(x0<150)return;var len=R?48:Math.min(140,Math.max(50,x0*.35));L.querySelector('i').style.width=len+'px';L.style.display='flex';L.style.maxWidth=(x0-(R?50:24))+'px';
+  L.style.left=(R?r.right-sr.left+10:x0-L.offsetWidth)+'px';L.style.top=Math.max(60,Math.min(sr.height-L.offsetHeight-18,r.top-sr.top+r.height*.78-L.offsetHeight/2))+'px'}
+function six(){[].forEach.call(document.querySelectorAll('.pk-six'),function(b){if(innerWidth<751){b.style.removeProperty('--w');return}
+  var W=b.clientWidth,H=b.clientHeight,w=Math.min((W-5*G)/6,(H-2*G-18)/(1/.4714+9/16));b.style.setProperty('--w',Math.floor(w)+'px')})}
+function all(){six();[].forEach.call(document.querySelectorAll('.pk-fit'),fit);[].forEach.call(document.querySelectorAll('.pk-grid'),lab)}
+all();addEventListener('load',all);var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(all,120)});
+// walk-through strip: arrows, drag, progress line, keys
+var tr=document.querySelector('.pk-track'),pr=document.querySelector('.pk-prog i');
+function prog(){var m=tr.scrollWidth-tr.clientWidth;pr.style.width=(m>0?(tr.clientWidth+tr.scrollLeft)/tr.scrollWidth*100:100)+'%'}
+tr.addEventListener('scroll',prog,{passive:true});addEventListener('resize',prog);setTimeout(prog,300);
+[].forEach.call(document.querySelectorAll('.pk-arw button'),function(b,i){b.addEventListener('click',function(){tr.scrollBy({left:(i?1:-1)*tr.clientWidth*.7,behavior:'smooth'})})});
+var d=null;tr.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse')return;d={x:e.clientX,l:tr.scrollLeft,m:0};tr.classList.add('dr')});
+addEventListener('pointermove',function(e){if(!d)return;d.m=Math.max(d.m,Math.abs(e.clientX-d.x));tr.scrollLeft=d.l-(e.clientX-d.x)});
+addEventListener('pointerup',function(){if(!d)return;var l=tr.scrollLeft;tr.classList.remove('dr');tr.scrollLeft=l;d=null;var x=[].map.call(tr.children,function(f){return f.offsetLeft-24}),t=x.reduce(function(a,b){return Math.abs(b-l)<Math.abs(a-l)?b:a},0);tr.scrollTo({left:t,behavior:'smooth'})});
+tr.addEventListener('click',function(e){if(d&&d.m>5)e.preventDefault()},true);
+addEventListener('keydown',function(e){if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;var r=tr.getBoundingClientRect();if(r.top<innerHeight/2&&r.bottom>innerHeight/2){e.preventDefault();tr.scrollBy({left:(e.key==='ArrowRight'?1:-1)*tr.clientWidth*.7,behavior:'smooth'})}});
+// short clips play when seen
+var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting)v.play().catch(function(){});else v.pause()})},{threshold:.4});
+[].forEach.call(document.querySelectorAll('video[loop]'),function(v){io.observe(v)});
+// the part index on the right
+var links=[].slice.call(document.querySelectorAll('.pk-idx a')),secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
+function here(){var y=innerHeight*.45,cur=0;secs.forEach(function(s,i){if(s&&s.getBoundingClientRect().top<y)cur=i});links.forEach(function(a,i){a.classList.toggle('on',i===cur)})}
+here();addEventListener('scroll',here,{passive:true});
+// photo box
+var box=document.querySelector('.pk-box'),bi=box.querySelector('img');
+document.addEventListener('click',function(e){var f=e.target.closest('.pk-fit figure,.pk-6c figure');if(f){bi.src=f.querySelector('img').src;box.classList.add('on');return}if(e.target.closest('.pk-box'))box.classList.remove('on')});
+addEventListener('keydown',function(e){if(e.key==='Escape')box.classList.remove('on')});
+})();</script>
+<script src="/assets/rl-bar.js?v=1"></script>
+<script src="/assets/rl-nav.js?v=11"></script>
+</body></html>

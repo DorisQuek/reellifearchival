@@ -1,0 +1,12 @@
+# Working files that stay on Doris's Mac and are not published
+.DS_Store
+*.bak*
+_*/
+assets/edits/old/
+serve.py
+*.md
+*.csv
+# half-finished film saves
+*.sb-*
+*.shrink-tmp.*
+*.tmp.mp4*

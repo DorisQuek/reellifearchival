@@ -1,0 +1,20 @@
+/* Local-copy helpers (on top of Wix's own captured styles) */
+.rl-playing video { opacity: 1 !important; }
+#WIX_ADS, [data-testid="free-site-banner"], .wix-ads { display: none !important; }
+/* interview video boxes: poster hides while playing, play button when stopped, pause + sound on hover */
+.wixui-video-box wow-image[id$="_img"]{transition:opacity .4s}
+.wixui-video-box.rl-playing wow-image[id$="_img"]{opacity:0!important}
+.wixui-video-box:not(.rl-playing) [data-testid="play-icon"]{opacity:1!important}
+.wixui-video-box.rl-playing:hover [data-testid="pause-icon"]{opacity:1!important}
+.wixui-video-box:hover [data-testid="vb-audio"]{opacity:1!important}
+.wixui-video-box [role="button"]{cursor:pointer}
+/* sideways galleries: bigger click area round the arrows */
+.pro-gallery .nav-arrows-container{padding:24px 18px!important;margin:-24px -18px!important;box-sizing:content-box;cursor:pointer;z-index:5}
+/* Wix Studio accordion: an opened answer gets its full height */
+[class*="__animationBox"]:has(> [class*="__accordionContent"]:not([class*="--isContentHidden"])){grid-template-rows:1fr!important}
+[class*="__accordionContent"]:not([class*="--isContentHidden"]){height:auto!important;min-height:0}
+
+/* speaker button on interview films */
+.rl-snd{position:absolute;right:12px;bottom:12px;width:36px;height:36px;border-radius:50%;border:0;padding:7px;background:rgba(20,20,20,.55);color:#fff;cursor:pointer;z-index:5;transition:background .2s}
+.rl-snd:hover{background:rgba(20,20,20,.85)}.rl-snd svg{width:100%;height:100%;display:block}
+.rl-snd .on{display:none}.rl-snd[aria-pressed="true"] .on{display:inline}.rl-snd[aria-pressed="true"] .off{display:none}
