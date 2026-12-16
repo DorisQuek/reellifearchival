@@ -155,6 +155,42 @@
         var ti = ink(u.title); if (ti) { var wl = ti.l; u.items.forEach(function (x) { if (x._own === u.title) { var wi = ink(x); if (wi) wl = Math.min(wl, wi.l); } }); pts.push([Math.round(wl - 18), ti.t + 2]); }   // beside the title and its words, not through them
       });
     });
+    // keep clear (other window sizes, Doris 16 Dec): her layout was saved at one window size, but the type keeps a 14 px floor
+    // and the turned names shrink differently, so words can drift onto a turned name or past the window's edge. Pull them back.
+    (function () {
+      var sr = sec.getBoundingClientRect(), W = o.w0, M = 16, G = 24;
+      var box = function (e) { var r = e.getBoundingClientRect(); return { l: r.left - sr.left, r: r.right - sr.left, t: r.top - sr.top, b: r.bottom - sr.top }; };
+      var nudge = function (e, dx) { if (!dx) return; var t = (e.style.translate || '0px 0px').split(' '); e.style.translate = Math.round((parseFloat(t[0]) || 0) + dx) + 'px ' + (t[1] || '0px'); };
+      var live = function (e) { return !e.style.clipPath; };
+      var tx = [].filter.call(sec.querySelectorAll('[data-rl-ed=txt]'), live), st = stages.filter(live);
+      tx.forEach(function (e) {
+        var b = box(e);
+        if (b.r > W - M) nudge(e, (W - M) - b.r); else if (b.l < M) nudge(e, M - b.l);   // inside the window
+        b = box(e);
+        st.forEach(function (n) {
+          var c = box(n);
+          if (b.b <= c.t || b.t >= c.b || b.l >= c.r + G || b.r <= c.l - G) return;   // clear already
+          var right = (b.l + b.r) / 2 >= (c.l + c.r) / 2;
+          var want = right ? c.r + G - b.l : c.l - G - b.r;
+          var nb = { l: b.l + want, r: b.r + want };
+          if (nb.l >= M && nb.r <= W - M) { nudge(e, want); b = box(e); return; }   // the words move
+          if (right) {   // or the words get narrower (longer), if they still fit their screen
+            var i = Math.floor((b.t + b.b) / 2 / V), w0 = e.style.getPropertyValue('width'), pr = e.style.getPropertyPriority('width'), mw = e.style.getPropertyValue('max-width');
+            var L = c.r + G, avail = (W - M) - L;
+            if (avail > 160) {
+              var mk = !e.dataset.mh; if (mk) { e.dataset.mh = 1; e.dataset.mw = w0 || ''; }   // (the next fit puts the width back)
+              e.style.setProperty('width', Math.round(avail / (b.r - b.l) * e.offsetWidth) + 'px', 'important'); e.style.setProperty('max-width', 'none', 'important');
+              var nb2 = box(e); nudge(e, L - nb2.l); nb2 = box(e);
+              if (nb2.b <= (i + 1) * V - 16 && nb2.r <= W - M + 1) { b = nb2; return; }
+              if (w0) e.style.setProperty('width', w0, pr); else e.style.removeProperty('width'); if (mw) e.style.setProperty('max-width', mw); else e.style.removeProperty('max-width');
+              if (mk) { delete e.dataset.mh; delete e.dataset.mw; }
+              nudge(e, b.l - box(e).l);
+            }
+          }
+          nudge(n, right ? b.l - G - c.r : b.r + G - c.l);   // no room for that: the turned name moves instead
+        });
+      });
+    })();
     // one thin line through every step: down, across to the next title, down again
     var auto = [];
     pts.forEach(function (p, i) {
